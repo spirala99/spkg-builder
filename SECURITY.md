@@ -26,8 +26,11 @@ takes no builds.
 
 Anyone can host a server, so SPKG doesn't trust them either:
 
-- **Only public test builds.** A community server never gets builds of private repositories or store releases, and
-  a release never reuses a community server's output.
+- **No private code.** A volunteer's server only ever builds public repositories.
+- **Two builders must agree.** An untrusted server's output is signed only when a second server, owned by someone
+  else, builds the same commit to byte-identical output. If they disagree, one of SPKG's own servers builds it, its
+  output is the one signed, and the mismatch is flagged for review. SPKG admins can mark a server they trust so its
+  builds skip the check.
 - **No secrets on the server.** No signing key, no GitHub token. The source arrives through a short-lived link for
   one commit.
 - **Its own key, never sent.** The installer makes an Ed25519 key on the machine; the server signs every request

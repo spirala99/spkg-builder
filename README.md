@@ -67,8 +67,10 @@ Everything is in the open: `install.sh` here, and `setup/builder-setup.sh` insid
 
 ## What your server builds
 
-- **Test builds of public GitHub repositories only.** Private code and store releases always build on SPKG's own
-  servers.
+- **Apps from public GitHub repositories**, releases included. Private code always builds on SPKG's own servers.
+- **Matched before it's signed.** A new server starts untrusted: another volunteer's server (or one of SPKG's)
+  builds the same commit, and SPKG signs the package only when both made byte-identical output. A server that has
+  proven itself can be marked trusted, and then its builds are signed as they are.
 - Each build runs under **gVisor**, a user-space kernel between the build and your kernel, in a container with every
   capability dropped, no new privileges, its own memory, process and `/tmp` limits, and a network of its own.
 - The server checks its own sandbox (`sudo spkg-builder-selftest`) when it starts and every day. While a check fails
